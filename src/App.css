@@ -22,3 +22,11 @@ body {
   border-radius: 1rem;
   background-color: aliceblue;
 }
+
+.passed {
+  color: blue;
+}
+
+.not-passed {
+  color: red;
+}
