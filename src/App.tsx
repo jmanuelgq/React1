@@ -1,34 +1,75 @@
+import { useState, type ChangeEvent } from 'react';
 import './App.css'
-import Form from './components/Form'
-// import Card from './components/Card';
-// import ContactList from './components/ContactList';
-// import StudentCard from './components/StudentCard';
-// import { contacts, data, studentsData } from './data';
-// import { contacts } from './data';
+
+///////////////////// FORMA SIMPLE ////////////////////////////////////
+// function App() {
+// const [mostrarPassword, setMostrarPassword] = useState<boolean>(false); 
+// return (
+//     <div
+//       style={{ display: "flex", flexDirection: "column", maxWidth: "200px" }}
+//     >
+//       <label htmlFor="password">Password</label>
+//       <input 
+//         type={mostrarPassword ? "text" : "password"} 
+//         name="password" 
+//         id="password" />
+//       <label>
+//         <input type="checkbox"
+//         checked={mostrarPassword}
+//         onChange={(e) => setMostrarPassword(e.target.checked)}
+//         />
+//         Mostrar password
+//       </label>
+//     </div>
+// );
+// }
+
+////////////// FORMA COMPLETA //////////////////////////////////////
+type FormValues = {
+  password: string;
+  checkbox: boolean;
+};
+
+const initialValues: FormValues = {
+  password: "",
+  checkbox: false,
+};
 
 function App() {
-//  return (
-//   <>
-//   <h2>Students:</h2>
-//     <ul className="card-list">
-//       {studentsData.map((student) => {
-//           return <StudentCard key={student.username} name={student.name} position={student.position} score={student.score} />;
-//       })}
-//     </ul>
-//     <br />
-//     <h2>Users:</h2>
-//     <ul className="card-list">
-//       {data.map((person) => {
-//           return <Card key={person.username} name={person.name} position={person.position} />;
-//       })}
-//     </ul>
-//   </>
-//  );
-// const numOfContacts = contacts.length;
+  const [formValues, setFormValues] = useState<FormValues>(initialValues);
 
-// return numOfContacts ? <ContactList contacts={contacts} /> : <p>There aren't contacts</p>;
-// return <ContactList contacts={contacts}/>
-return <Form/>
+  function handleChange(event: ChangeEvent<HTMLInputElement>): void {
+    const { name, value, type, checked } = event.target;
+    setFormValues({
+      ...formValues,
+      [name]: type === "checkbox" ? checked : value,
+    });
+  }
+
+  return (
+    <div
+      style={{ display: "flex", flexDirection: "column", maxWidth: "200px" }}
+    >
+      <label htmlFor="password">Password</label>
+      <input
+        type={formValues.checkbox ? "text" : "password"}
+        name="password"
+        id="password"
+        value={formValues.password}
+        onChange={handleChange}
+      />
+      <label>
+        <input
+          type="checkbox"
+          name="checkbox"
+          checked={formValues.checkbox}
+          onChange={handleChange}
+        />
+        Mostrar password
+      </label>
+    </div>
+  );
 }
+
 
 export default App
