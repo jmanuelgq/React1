@@ -1,6 +1,7 @@
 export type Contact = string;
 
-export const contacts = ["Mayte", "Jose"];
+// export const contacts = ["Mayte", "Jose"];
+export const contacts = [];
 
 export type User = {
   username: string;

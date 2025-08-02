@@ -23,9 +23,10 @@ function App() {
 //     </ul>
 //   </>
 //  );
-const numOfContacts = contacts.length;
+// const numOfContacts = contacts.length;
 
-return numOfContacts ? <ContactList contacts={contacts} /> : <p>There aren't contacts</p>;
+// return numOfContacts ? <ContactList contacts={contacts} /> : <p>There aren't contacts</p>;
+return <ContactList contacts={contacts}/>
 }
 
 export default App
