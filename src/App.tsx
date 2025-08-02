@@ -1,9 +1,10 @@
 import './App.css'
+import Form from './components/Form'
 // import Card from './components/Card';
-import ContactList from './components/ContactList';
+// import ContactList from './components/ContactList';
 // import StudentCard from './components/StudentCard';
 // import { contacts, data, studentsData } from './data';
-import { contacts } from './data';
+// import { contacts } from './data';
 
 function App() {
 //  return (
@@ -26,7 +27,8 @@ function App() {
 // const numOfContacts = contacts.length;
 
 // return numOfContacts ? <ContactList contacts={contacts} /> : <p>There aren't contacts</p>;
-return <ContactList contacts={contacts}/>
+// return <ContactList contacts={contacts}/>
+return <Form/>
 }
 
 export default App
